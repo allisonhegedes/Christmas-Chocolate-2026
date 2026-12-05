@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Christmas Chocolate Magic</title>
+<style>
+:root{--green:#173d32;--green2:#245746;--red:#7c2635;--gold:#d8b66a;--cream:#fff8e9;--ink:#26352e}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#102e27}
+.fallback{text-align:center;margin:14px 0 0;font-size:.95rem}.fallback a{color:var(--red)}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 25%,#fff 0 1px,transparent 2px),linear-gradient(135deg,#102e27,#1c493b 55%,#102e27);background-size:90px 90px,130px 130px,auto;min-height:100vh}
+main{width:min(900px,calc(100% - 30px));margin:38px auto;padding-bottom:45px}
+.hero{text-align:center;color:var(--cream);padding:36px 20px 28px}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#e8cf91;font:600 11px Arial,sans-serif}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:14px 0;color:#fff8e9;text-shadow:0 3px 0 #7c2635}
+.hero p{font-size:1.1rem;line-height:1.6;max-width:570px;margin:15px auto 0;color:#e9e4d6}
+.decor{font-size:1.5rem;letter-spacing:12px;margin-top:18px}
+.panel{background:var(--cream);border:1px solid var(--gold);border-radius:18px;padding:clamp(22px,5vw,42px);margin:20px 0;box-shadow:0 16px 40px #071b1666}
+.panel h2{text-align:center;color:var(--green);font-size:clamp(1.6rem,4vw,2.25rem);margin:0 0 10px}
+.intro{text-align:center;line-height:1.6;color:#59645d;margin:0 auto 22px;max-width:620px}
+.form-frame{width:100%;height:1050px;border:0;border-radius:10px;background:#fff}
+.randomizer{text-align:center}
+.randomizer .sub{color:#59645d;line-height:1.6;max-width:550px;margin:0 auto 22px}
+button{font:600 1rem Arial,sans-serif;border:0;border-radius:999px;padding:15px 27px;cursor:pointer;background:var(--red);color:white;box-shadow:0 4px 0 #511824;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #511824}
+.result{min-height:115px;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:22px auto 0;padding:16px;max-width:520px;border:1px dashed var(--gold);border-radius:14px;background:#fffdf6}
+.result strong{font-size:clamp(2rem,7vw,3.2rem);color:var(--green);margin-bottom:7px}
+.result span{color:#59645d}
+footer{text-align:center;color:#e9e4d6;padding:12px 10px;font-size:.9rem}
+@media(max-width:600px){main{margin:12px auto}.hero{padding:28px 8px 18px}.form-frame{height:1200px}.panel{margin:14px 0}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="kicker">A little festive fun</div>
+<h1>A Little Christmas<br>Chocolate Magic</h1>
+<p>Help us make next Christmas even sweeter! Share your chocolate wishes, then find out if you’re on the Naughty or Nice list.</p>
+<div class="decor" aria-hidden="true">✦ ❄ ✦ 🎄 ✦ ❄ ✦</div>
+</header>
+
+<section class="panel" id="survey">
+<h2>🍫 The Chocolate Survey</h2>
+<p class="intro">Your answers help shape next year’s chocolate treats. Thank you for taking a moment to share your favourites!</p>
+<iframe class="form-frame"
+src="https://docs.google.com/forms/d/e/1FAIpQLScM6RK4Z1aEbv7sibWbpY6KasuddKpWn4mmFixaz4x7_2NxfA/viewform?embedded=true"
+title="Christmas Chocolate Survey" loading="lazy">Loading…</iframe>
+<p class="fallback">Survey not showing? <a href="https://docs.google.com/forms/d/e/1FAIpQLScM6RK4Z1aEbv7sibWbpY6KasuddKpWn4mmFixaz4x7_2NxfA/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+</section>
+
+<section class="panel randomizer">
+<h2>🎅 Naughty or Nice?</h2>
+<p class="sub">The North Pole has checked its list twice… but your fate is still up in the air. Tap below to reveal your Christmas verdict!</p>
+<button id="draw" type="button">Reveal My Christmas Fate</button>
+<div class="result" aria-live="polite">
+<strong id="verdict">✨ Your fate awaits…</strong>
+<span id="message">Go on — see where you landed.</span>
+</div>
+</section>
+<footer>Made with a little Christmas magic ✨</footer>
+</main>
+<script>
+const outcomes = [
+  {name:"NICE! 🎁",message:"You’ve made the Nice List. Santa is very impressed!"},
+  {name:"NAUGHTY! 😈",message:"A little mischief never hurt… probably. Better leave Santa an extra cookie!"},
+  {name:"EXTRA NICE! ⭐",message:"You’ve earned a top spot on the Nice List. Chocolate-worthy behaviour!"},
+  {name:"ON THIN ICE! ❄️",message:"Santa’s keeping an eye on you. There's still time to turn things around!"}
+];
+document.getElementById("draw").addEventListener("click",()=>{
+  const pick=outcomes[Math.floor(Math.random()*outcomes.length)];
+  document.getElementById("verdict").textContent=pick.name;
+  document.getElementById("message").textContent=pick.message;
+});
+</script>
+</body>
+</html>
